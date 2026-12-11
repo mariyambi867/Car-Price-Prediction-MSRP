@@ -2,9 +2,7 @@
 import streamlit as st
 import sys
 import os
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(BASE_DIR, "src"))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 from predict import predict_price
 
@@ -32,8 +30,8 @@ with col1:
         'Scion', 'Spyker', 'Subaru', 'Suzuki', 'Tesla', 'Toyota',
         'Volkswagen', 'Volvo'
     ])
-
-    with open(os.path.join(BASE_DIR, "models", "model_frequency_map.pkl"), "rb") as f:
+    
+    with open(os.path.join(BASE_DIR, "model_frequency_map.pkl"), "rb") as f:
         model_map = __import__("pickle").load(f)
 
     model_name = st.selectbox("Car Model", sorted(model_map.keys()))
