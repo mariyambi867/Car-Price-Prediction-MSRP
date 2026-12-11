@@ -4,8 +4,8 @@ import pickle
 import numpy as np
 import pandas as pd
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_DIR = os.path.join(BASE_DIR, "models")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Load saved files
 with open(os.path.join(MODEL_DIR, "car_price_model.pkl"), "rb") as f:
